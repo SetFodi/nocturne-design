@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  
+  --color-luxury-dark: #0A0A0C;
+  --color-luxury-cream: #F4EFEA;
+  --color-luxury-gold: #D4AF37;
+  --color-luxury-amber: #E5A93C;
+  --color-luxury-amberlight: rgba(229, 169, 60, 0.15);
+  --color-luxury-charcoal: #121216;
+  
+  --animate-fade-in: fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-fade-in-up: fadeInUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-blur-fade: blurFade 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slow-zoom: slowZoom 20s ease-out infinite alternate;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blurFade {
+    0% { opacity: 0; filter: blur(10px); }
+    100% { opacity: 1; filter: blur(0); }
+  }
+  @keyframes slowZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.08); }
+  }
+}
+
+/* Base resets & styling */
+html, body {
+  background-color: #0A0A0C;
+  color: #F4EFEA;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+/* Premium micro-overlay for luxury editorial texture */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  content: "";
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Glassmorphism styles */
+.liquid-glass, .liquid-glass-night {
+  background: rgba(10, 10, 12, 0.4);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(244, 239, 234, 0.08);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.liquid-glass-day {
+  background: rgba(250, 248, 245, 0.55);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(30, 30, 36, 0.08);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.glass-card {
+  background: rgba(18, 18, 22, 0.35);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(244, 239, 234, 0.05);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(229, 169, 60, 0.25);
+  background: rgba(18, 18, 22, 0.5);
+  transform: translateY(-6px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(229, 169, 60, 0.04);
+}
+
+.glass-card-day {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(30, 30, 36, 0.08);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.02),
+    inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.glass-card-day:hover {
+  border-color: rgba(212, 175, 55, 0.35);
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateY(-6px);
+  box-shadow: 
+    0 20px 45px rgba(0, 0, 0, 0.05),
+    0 0 30px rgba(212, 175, 55, 0.04);
+}
+
+.glass-pill {
+  background: rgba(244, 239, 234, 0.03);
+  border: 1px solid rgba(244, 239, 234, 0.08);
+  backdrop-filter: blur(8px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-pill:hover {
+  background: rgba(244, 239, 234, 0.07);
+  border-color: rgba(244, 239, 234, 0.15);
+}
+
+/* Amber mood glow effects */
+.amber-glow-spot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 169, 60, 0.15) 0%, rgba(229, 169, 60, 0) 70%);
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0A0C;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(244, 239, 234, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 169, 60, 0.4);
+}
+
+/* Hide default App.css styles since we are overriding fully */
+body #root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  border: none;
+}
